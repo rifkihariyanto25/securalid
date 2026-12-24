@@ -50,3 +50,7 @@ npm run dev
 ```
 
 The application is available at `http://localhost:3000`.
+
+## License
+
+Copyright (c) 2025 RAFFZ Project. All rights reserved. See [LICENSE](LICENSE). Contact: [Rifki Aditya Hariyanto](https://github.com/rifkihariyanto25).
