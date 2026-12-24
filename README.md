@@ -1,36 +1,36 @@
 # SecuralID
 
-Situs web edukasi keamanan digital dan perlindungan data pribadi. Aplikasi ini memuat artikel serta panel untuk mengelola artikel dan pengguna.
+An educational website about digital security and personal data protection. It contains articles and a panel for managing articles and users.
 
-Situs: https://secural-id.vercel.app/
+Website: https://secural-id.vercel.app/
 
-## Fitur
+## Features
 
-- Halaman utama interaktif dengan animasi dan narasi audio
-- Daftar dan detail artikel
-- Pengelolaan artikel beserta status dan komentar admin
-- Pengelolaan pengguna
-- Registrasi, proses masuk, dan pengaturan ulang kata sandi
+- Interactive home page with animations and audio narration
+- Article list and details
+- Article management with statuses and admin comments
+- User management
+- Registration, login, and password reset
 
-## Teknologi
+## Tech Stack
 
-- Next.js 15 dan React 19
+- Next.js 15 and React 19
 - Supabase
 - Tailwind CSS 3
-- Framer Motion, Lottie, Swiper, dan Recharts
+- Framer Motion, Lottie, Swiper, and Recharts
 
-## Struktur Proyek
+## Project Structure
 
-| Lokasi | Isi |
+| Path | Contents |
 |---|---|
-| `src/app` | Halaman aplikasi |
-| `src/components` | Komponen antarmuka |
-| `src/lib/supabase.js` | Koneksi Supabase |
-| `supabase/migrations` | Skema basis data |
+| `src/app` | Application pages |
+| `src/components` | Interface components |
+| `src/lib/supabase.js` | Supabase connection |
+| `supabase/migrations` | Database schema |
 
-## Cara Menjalankan
+## Getting Started
 
-Prasyarat: Node.js 18 atau lebih baru dan proyek Supabase.
+Prerequisites: Node.js 18 or later and a Supabase project.
 
 ```bash
 git clone https://github.com/rifkihariyanto25/securelid.git
@@ -38,7 +38,7 @@ cd securelid
 npm install
 ```
 
-Buat berkas `.env.local` dengan isi berikut.
+Create a `.env.local` file with the following contents.
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=
@@ -49,4 +49,4 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
 npm run dev
 ```
 
-Aplikasi tersedia di `http://localhost:3000`.
+The application is available at `http://localhost:3000`.
