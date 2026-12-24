@@ -1,39 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# SecuralID
 
-## Getting Started
+Situs web edukasi keamanan digital dan perlindungan data pribadi. Aplikasi ini memuat artikel serta panel untuk mengelola artikel dan pengguna.
 
-First, run the development server:
+Situs: https://secural-id.vercel.app/
+
+## Fitur
+
+- Halaman utama interaktif dengan animasi dan narasi audio
+- Daftar dan detail artikel
+- Pengelolaan artikel beserta status dan komentar admin
+- Pengelolaan pengguna
+- Registrasi, proses masuk, dan pengaturan ulang kata sandi
+
+## Teknologi
+
+- Next.js 15 dan React 19
+- Supabase
+- Tailwind CSS 3
+- Framer Motion, Lottie, Swiper, dan Recharts
+
+## Struktur Proyek
+
+| Lokasi | Isi |
+|---|---|
+| `src/app` | Halaman aplikasi |
+| `src/components` | Komponen antarmuka |
+| `src/lib/supabase.js` | Koneksi Supabase |
+| `supabase/migrations` | Skema basis data |
+
+## Cara Menjalankan
+
+Prasyarat: Node.js 18 atau lebih baru dan proyek Supabase.
+
+```bash
+git clone https://github.com/rifkihariyanto25/securelid.git
+cd securelid
+npm install
+```
+
+Buat berkas `.env.local` dengan isi berikut.
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-#Redeploy
+Aplikasi tersedia di `http://localhost:3000`.
