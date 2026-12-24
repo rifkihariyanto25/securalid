@@ -33,8 +33,8 @@ Website: https://secural-id.vercel.app/
 Prerequisites: Node.js 18 or later and a Supabase project.
 
 ```bash
-git clone https://github.com/rifkihariyanto25/securelid.git
-cd securelid
+git clone https://github.com/rifkihariyanto25/securalid.git
+cd securalid
 npm install
 ```
 
