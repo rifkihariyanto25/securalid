@@ -11,8 +11,8 @@ export default function Dialog({ judul, onTutup, children }) {
   }, []);
 
   return (
-    <dialog ref={ref} onClose={onTutup} aria-labelledby="judul-dialog" className="w-[calc(100%-2rem)] max-w-md rounded-xl p-5 backdrop:bg-slate-900/50 sm:p-6">
-      <h2 id="judul-dialog" className="mb-4 text-xl font-semibold text-slate-900">{judul}</h2>
+    <dialog ref={ref} onClose={onTutup} onClick={(e) => e.target === e.currentTarget && onTutup()} aria-labelledby="judul-dialog">
+      <h2 id="judul-dialog" className="mb-4 !text-xl">{judul}</h2>
       {children}
     </dialog>
   );

@@ -26,7 +26,7 @@ export default function ForgotPassword() {
   };
 
   const kembali = (
-    <Link href="/login" className="mt-4 inline-flex min-h-[44px] items-center font-medium text-blue-700 hover:underline">Kembali ke halaman Masuk</Link>
+    <Link href="/login" className="mt-4 inline-flex min-h-[44px] items-center font-semibold">Kembali ke halaman Masuk</Link>
   );
 
   if (terkirim) {
@@ -41,7 +41,7 @@ export default function ForgotPassword() {
     <AuthLayout judul="Lupa kata sandi" keterangan="Masukkan email Anda. Kami akan mengirim tautan untuk membuat kata sandi baru." error={error}>
       <form onSubmit={kirim} className="space-y-5">
         <Kolom id="email" label="Email" type="email" autoComplete="email" placeholder="nama@email.com" value={email} onChange={setEmail} />
-        <button type="submit" disabled={loading} className="tombol-utama w-full">{loading ? 'Mengirim...' : 'Kirim Tautan'}</button>
+        <button type="submit" disabled={loading} className="t t1 penuh">{loading ? 'Mengirim...' : 'Kirim Tautan'}</button>
       </form>
       {kembali}
     </AuthLayout>

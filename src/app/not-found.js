@@ -1,15 +1,16 @@
 import Link from 'next/link';
-import Logo from '@/components/Logo';
+import Halaman from '@/components/Halaman';
 
-export const metadata = { title: 'Halaman tidak ditemukan' };
+export const metadata = { title: 'Halaman tidak ada' };
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-      <Logo className="text-2xl" />
-      <h1 className="mt-8 text-3xl font-bold text-slate-900">Halaman tidak ditemukan</h1>
-      <p className="mt-3 max-w-md">Alamatnya mungkin salah ketik atau halamannya sudah dipindahkan.</p>
-      <Link href="/landingpage" className="tombol-utama mt-6">Kembali ke Beranda</Link>
-    </main>
+    <Halaman>
+      <div className="w pb-16 pt-11 lg:pb-32 lg:pt-24">
+        <h1>Halaman ini tidak ada</h1>
+        <p className="mb-7 mt-4 max-w-[560px]">Alamatnya mungkin salah ketik atau halamannya sudah dipindahkan. Kalau Anda membukanya dari sebuah pesan, periksa dulu pesannya.</p>
+        <div className="flex flex-wrap gap-3"><Link className="t t1" href="/">Ke Beranda</Link><Link className="t t2" href="/cek-pesan">Cek Pesan</Link></div>
+      </div>
+    </Halaman>
   );
 }

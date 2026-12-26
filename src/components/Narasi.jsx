@@ -17,7 +17,7 @@ export default function Narasi() {
 
   return (
     <>
-      <button type="button" onClick={alihkan} className="tombol border border-white/70 text-white hover:bg-white/10">
+      <button type="button" onClick={alihkan} className="t t2">
         {diputar ? <Pause size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
         {diputar ? 'Hentikan narasi' : 'Dengarkan narasi'}
       </button>

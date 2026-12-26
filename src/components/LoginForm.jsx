@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import supabase, { ambilPeran } from '@/lib/supabase';
+import supabase from '@/lib/supabase';
 import { pesanError } from '@/lib/pesan';
 import AuthLayout from './AuthLayout';
 import Kolom from './Kolom';
@@ -29,8 +29,7 @@ export default function LoginForm() {
       .from('profiles')
       .update({ last_login: new Date().toISOString(), is_online: true })
       .eq('id', data.user.id);
-    const peran = await ambilPeran();
-    router.push(peran === 'penulis' ? '/artikel' : '/overview');
+    router.push('/dasbor');
   };
 
   return (
@@ -38,12 +37,12 @@ export default function LoginForm() {
       <form onSubmit={masuk} className="space-y-5">
         <Kolom id="email" label="Email" type="email" autoComplete="email" placeholder="nama@email.com" value={email} onChange={setEmail} />
         <Kolom id="password" label="Kata sandi" type="password" autoComplete="current-password" value={password} onChange={setPassword} />
-        <Link href="/forgot-password" className="inline-flex min-h-[44px] items-center font-medium text-blue-700 hover:underline">Lupa kata sandi?</Link>
-        <button type="submit" disabled={loading} className="tombol-utama w-full">{loading ? 'Memproses...' : 'Masuk'}</button>
+        <Link href="/forgot-password" className="inline-flex min-h-[44px] items-center font-semibold">Lupa kata sandi?</Link>
+        <button type="submit" disabled={loading} className="t t1 penuh">{loading ? 'Memproses...' : 'Masuk'}</button>
       </form>
       <p className="mt-6">
         Belum punya akun?{' '}
-        <Link href="/sign-up" className="inline-flex min-h-[44px] items-center font-medium text-blue-700 hover:underline">Daftar</Link>
+        <Link href="/sign-up" className="inline-flex min-h-[44px] items-center font-semibold">Daftar</Link>
       </p>
     </AuthLayout>
   );

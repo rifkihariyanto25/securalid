@@ -1,26 +1,27 @@
 import Link from 'next/link';
 import Logo from './Logo';
 
+const TAUTAN = [
+  [['Artikel', '/artikel'], ['Cek Pesan', '/cek-pesan'], ['Butuh Bantuan', '/bantuan']],
+  [['Tentang', '/tentang'], ['Daftar', '/sign-up'], ['Masuk', '/login']],
+];
+
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="flex flex-col gap-8 md:flex-row md:justify-between">
+    <footer className="kaki">
+      <div className="w">
+        <div className="atas">
           <div>
-            <Logo terang className="text-2xl" />
-            <p className="mt-3 max-w-sm leading-relaxed">
-              Mengedukasi masyarakat agar lebih aman beraktivitas di dunia digital.
-            </p>
+            <Link href="/" aria-label="SecuralID, ke Beranda"><Logo terang /></Link>
+            <p>Belajar mengenali penipuan digital dan menjaga data pribadi, dengan bahasa yang mudah.</p>
           </div>
-          <nav aria-label="Kaki halaman" className="flex flex-col md:items-end">
-            <Link href="/landingpage" className="inline-flex min-h-[44px] items-center hover:text-white">Beranda</Link>
-            <Link href="/artikelpage" className="inline-flex min-h-[44px] items-center hover:text-white">Artikel</Link>
-            <Link href="/landingpage#tim" className="inline-flex min-h-[44px] items-center hover:text-white">Tentang Kami</Link>
+          <nav aria-label="Kaki halaman" className="tl">
+            {TAUTAN.map((kolom, i) => (
+              <div key={i}>{kolom.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>
+            ))}
           </nav>
         </div>
-        <p className="mt-8 border-t border-slate-700 pt-6 text-sm">
-          © {new Date().getFullYear()} SecuralID. Inisiatif dari program magang Kominfo.
-        </p>
+        <p className="bawah">© {new Date().getFullYear()} SecuralID. Inisiatif dari program magang Kominfo.</p>
       </div>
     </footer>
   );

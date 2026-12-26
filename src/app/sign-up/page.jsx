@@ -45,7 +45,7 @@ export default function SignUp() {
             : `Buka email ${email} dan klik tautan konfirmasi sebelum masuk.`
         }
       >
-        <Link href={berhasil === 'masuk' ? '/artikel' : '/login'} className="tombol-utama w-full">
+        <Link href={berhasil === 'masuk' ? '/dasbor' : '/login'} className="t t1 penuh">
           {berhasil === 'masuk' ? 'Buka Dasbor' : 'Ke halaman Masuk'}
         </Link>
       </AuthLayout>
@@ -59,11 +59,11 @@ export default function SignUp() {
         <Kolom id="email" label="Email" type="email" autoComplete="email" placeholder="nama@email.com" value={email} onChange={setEmail} />
         <Kolom id="password" label="Kata sandi" type="password" autoComplete="new-password" minLength={8} bantuan="Minimal 8 karakter." value={password} onChange={setPassword} />
         <Kolom id="ulangi" label="Ulangi kata sandi" type="password" autoComplete="new-password" value={ulangi} onChange={setUlangi} />
-        <button type="submit" disabled={loading} className="tombol-utama w-full">{loading ? 'Membuat akun...' : 'Daftar'}</button>
+        <button type="submit" disabled={loading} className="t t1 penuh">{loading ? 'Membuat akun...' : 'Daftar'}</button>
       </form>
       <p className="mt-6">
         Sudah punya akun?{' '}
-        <Link href="/login" className="inline-flex min-h-[44px] items-center font-medium text-blue-700 hover:underline">Masuk</Link>
+        <Link href="/login" className="inline-flex min-h-[44px] items-center font-semibold">Masuk</Link>
       </p>
     </AuthLayout>
   );

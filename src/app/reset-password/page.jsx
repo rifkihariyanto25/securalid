@@ -36,7 +36,7 @@ export default function ResetPassword() {
   if (berhasil) {
     return (
       <AuthLayout judul="Kata sandi berhasil diubah" keterangan="Gunakan kata sandi baru saat masuk berikutnya.">
-        <Link href="/artikel" className="tombol-utama w-full">Buka Dasbor</Link>
+        <Link href="/dasbor" className="t t1 penuh">Buka Dasbor</Link>
       </AuthLayout>
     );
   }
@@ -44,7 +44,7 @@ export default function ResetPassword() {
   if (sesi === false) {
     return (
       <AuthLayout judul="Tautan tidak berlaku" keterangan="Tautan sudah kedaluwarsa atau pernah dipakai.">
-        <Link href="/forgot-password" className="tombol-utama w-full">Minta Tautan Baru</Link>
+        <Link href="/forgot-password" className="t t1 penuh">Minta Tautan Baru</Link>
       </AuthLayout>
     );
   }
@@ -54,7 +54,7 @@ export default function ResetPassword() {
       <form onSubmit={simpan} className="space-y-5">
         <Kolom id="password" label="Kata sandi baru" type="password" autoComplete="new-password" minLength={8} bantuan="Minimal 8 karakter." value={password} onChange={setPassword} />
         <Kolom id="ulangi" label="Ulangi kata sandi baru" type="password" autoComplete="new-password" value={ulangi} onChange={setUlangi} />
-        <button type="submit" disabled={loading || !sesi} className="tombol-utama w-full">{loading ? 'Menyimpan...' : 'Simpan Kata Sandi'}</button>
+        <button type="submit" disabled={loading || !sesi} className="t t1 penuh">{loading ? 'Menyimpan...' : 'Simpan Kata Sandi'}</button>
       </form>
     </AuthLayout>
   );

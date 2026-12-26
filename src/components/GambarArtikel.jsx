@@ -1,15 +1,13 @@
-import { useState } from 'react';
-import { ShieldCheck } from 'lucide-react';
+'use client';
 
-export default function GambarArtikel({ src, className = '' }) {
+import { useState } from 'react';
+
+// Artikel tanpa foto, atau fotonya rusak, tampil sebagai teks saja.
+export default function GambarArtikel({ src, className = '', utama = false }) {
   const [gagal, setGagal] = useState(false);
-  if (!src || gagal) {
-    return (
-      <div className={`flex items-center justify-center bg-blue-100 text-blue-600 ${className}`}>
-        <ShieldCheck size={48} strokeWidth={1.5} aria-hidden="true" />
-      </div>
-    );
-  }
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="" onError={() => setGagal(true)} className={`object-cover ${className}`} />;
+  if (!src || gagal) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt="" width={1200} height={675} loading={utama ? 'eager' : 'lazy'} fetchPriority={utama ? 'high' : undefined} onError={() => setGagal(true)} className={`aspect-video w-full rounded-xl object-cover ${className}`} />
+  );
 }
