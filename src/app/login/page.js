@@ -1,11 +1,7 @@
-'use client';
+import LoginForm from '@/components/LoginForm';
 
-import LoginForm from '../../components/LoginForm';
+export const metadata = { title: 'Masuk' };
 
 export default function LoginPage() {
-  return (
-    <main>
-      <LoginForm />
-    </main>
-  );
+  return <LoginForm />;
 }

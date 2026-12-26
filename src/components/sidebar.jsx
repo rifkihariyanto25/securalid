@@ -1,203 +1,101 @@
-"use client";
+'use client';
 
-import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import {
-    Bell,
-    Home as House,
-    Settings,
-    Users,
-    Info,
-    LogOut,
-    Menu,
-    Shield
-} from "lucide-react";
-import supabase from "../lib/supabase";
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { FileText, Home, LogOut, Menu, Settings, Shield, Users, X } from 'lucide-react';
+import supabase from '@/lib/supabase';
+import Logo from './Logo';
+import { useSesi } from './AdminShell';
 
-const ICONS = {
-    House,
-    Settings,
-    Users,
-    Bell,
-    Info,
-    LogOut,
-    Shield
-};
+const MENU = [
+  { label: 'Beranda', href: '/overview', Ikon: Home },
+  { label: 'Artikel', href: '/artikel', Ikon: FileText },
+  { label: 'Pengguna', href: '/pengguna', Ikon: Users, khususAdmin: true },
+  { label: 'Admin', href: '/admin', Ikon: Shield, khususAdmin: true },
+  { label: 'Pengaturan', href: '/pengaturan', Ikon: Settings },
+];
 
-const Sidebar = () => {
-    const [isSidebarOpen, setSidebarOpen] = useState(true);
-    const [sidebarItems, setSidebarItems] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [userRole, setUserRole] = useState(null);
-    const pathname = usePathname();
-    const router = useRouter();
+export default function Sidebar() {
+  const { admin, email } = useSesi();
+  const pathname = usePathname();
+  const dialogRef = useRef(null);
+  const [terbuka, setTerbuka] = useState(false);
 
-    useEffect(() => {
-        const fetchSidebarData = async () => {
-            try {
-                setIsLoading(true);
-                
-                // Periksa sesi pengguna
-                const { data: { session } } = await supabase.auth.getSession();
-                if (!session) {
-                    router.push('/login');
-                    return;
-                }
-                
-                // Ambil role dari localStorage
-                let role = localStorage.getItem('userRole');
-                
-                // Jika tidak ada di localStorage, coba ambil dari database
-                if (!role) {
-                    const { data: profileData } = await supabase
-                        .from('profiles')
-                        .select('role')
-                        .eq('email', session.user.email)
-                        .single();
-                    
-                    role = profileData?.role || 'user';
-                    localStorage.setItem('userRole', role);
-                }
-                
-                setUserRole(role);
-                
-                // Ambil data sidebar
-                const res = await fetch("/data/data.json");
-                if (!res.ok) throw new Error("Failed to fetch data");
-                const data = await res.json();
-                
-                // Filter menu berdasarkan role
-                let filteredItems;
-                if (role === 'admin') {
-                    // Admin dapat melihat semua menu
-                    filteredItems = data.sidebarItems || [];
-                } else {
-                    // User biasa dapat melihat Beranda, Artikel, Pengaturan, dan Logout
-                    filteredItems = (data.sidebarItems || []).filter(item => 
-                        ['Beranda', 'Artikel', 'Pengaturan', 'Logout'].includes(item.name)
-                    );
-                }
-                
-                setSidebarItems(filteredItems);
-                setError(null);
-            } catch (err) {
-                console.error("Error loading sidebar data:", err);
-                setError(err.message);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (terbuka) dialog.showModal();
+    else dialog.close();
+  }, [terbuka]);
 
-        fetchSidebarData();
-    }, [router]);
-
-    const handleItemClick = async (item) => {
-        if (item.name === "Logout") {
-            try {
-                // Logout dari Supabase
-                await supabase.auth.signOut();
-                
-                // Hapus role dari localStorage
-                localStorage.removeItem('userRole');
-                
-                // Redirect ke halaman login
-                router.push('/login');
-            } catch (error) {
-                console.error('Error during logout:', error);
-            }
-        }
-    };
-
-    if (error) {
-        return (
-            <div className="w-64 h-full bg-white p-4 border-r border-[var(--border)]">
-                <div className="text-red-500 text-sm">Error loading sidebar: {error}</div>
-            </div>
-        );
-    }
-
-    return (
-        <div
-            className={`relative z-10 transition-all duration-200 flex-shrink-0 ${isSidebarOpen ? "w-64" : "w-20"
-                }`}
-        >
-            <div 
-                className="h-full bg-white p-4 flex flex-col border-r border-[var(--border)]"
-                style={{
-                    backgroundImage: "url('/bendera.png')",
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    backgroundRepeat: "no-repeat",
-                    backgroundBlendMode: "soft-light",
-                    backgroundColor: "rgba(255, 255, 255, 0.9)"
-                }}
-            >
-                {/* Toggle Button */}
-                <button
-                    onClick={() => setSidebarOpen(!isSidebarOpen)}
-                    className="p-2 rounded-full hover:bg-[var(--secondary)] transition-colors max-w-fit cursor-pointer"
-                    aria-label={isSidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
+  const isi = (
+    <>
+      <nav aria-label="Dasbor" className="flex-1">
+        <ul className="space-y-1">
+          {MENU.filter((m) => admin || !m.khususAdmin).map(({ label, href, Ikon }) => {
+            const aktif = pathname === href || pathname.startsWith(`${href}/`);
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  onClick={() => setTerbuka(false)}
+                  aria-current={aktif ? 'page' : undefined}
+                  className={`flex min-h-[44px] items-center gap-3 rounded-lg px-3 ${aktif ? 'bg-blue-600 font-semibold text-white' : 'font-medium text-slate-700 hover:bg-slate-100'}`}
                 >
-                    <Menu
-                        size={24}
-                        className="text-[var(--foreground)]"
-                    />
-                </button>
+                  <Ikon size={20} aria-hidden="true" /> {label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+      <div className="border-t border-slate-200 pt-4">
+        <p className="truncate px-3 text-sm text-slate-600" title={email}>{email}</p>
+        <button
+          type="button"
+          onClick={() => supabase.auth.signOut()}
+          className="mt-1 flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 font-medium text-slate-700 hover:bg-slate-100"
+        >
+          <LogOut size={20} aria-hidden="true" /> Keluar
+        </button>
+      </div>
+    </>
+  );
 
-                {/* Sidebar Navigation */}
-                <nav className="mt-8 flex-grow" role="navigation">
-                    {isLoading ? (
-                        <div className="flex items-center justify-center py-8">
-                            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-[var(--primary)]"></div>
-                        </div>
-                    ) : (
-                        sidebarItems.map((item) => {
-                            const IconComponent = ICONS[item.icon];
-                            const isActive = pathname === item.href;
+  const logo = (
+    <Link href="/landingpage" aria-label="SecuralID, ke situs utama" className="flex min-h-[44px] items-center">
+      <Logo />
+    </Link>
+  );
 
-                            return (
-                                <Link
-                                    key={item.name}
-                                    href={item.href}
-                                    onClick={() => handleItemClick(item)}
-                                    className="block"
-                                >
-                                    <div
-                                        className={`flex items-center p-4 text-sm font-medium rounded-lg hover:bg-[var(--secondary)] hover:bg-opacity-70 transition-all duration-200 mb-2 group ${isActive
-                                                ? "bg-[var(--secondary)] bg-opacity-70 text-[var(--foreground)] border-l-4 border-[var(--primary)]"
-                                                : "text-[var(--foreground)] font-semibold"
-                                            }`}
-                                        role="menuitem"
-                                    >
-                                        {IconComponent ? (
-                                            <IconComponent
-                                                size={20}
-                                                className={`flex-shrink-0 ${isActive ? "text-[var(--primary)]" : ""}`}
-                                            />
-                                        ) : (
-                                            <div className="w-5 h-5 bg-[var(--secondary)] rounded flex-shrink-0" />
-                                        )}
-                                        {isSidebarOpen && (
-                                            <span className="ml-4 whitespace-nowrap transition-opacity duration-200">
-                                                {item.name}
-                                            </span>
-                                        )}
-                                        {!isSidebarOpen && (
-                                            <div className="absolute left-20 bg-[var(--secondary)] bg-opacity-90 text-[var(--foreground)] font-semibold px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 shadow-md">
-                                                {item.name}
-                                            </div>
-                                        )}
-                                    </div>
-                                </Link>
-                            );
-                        })
-                    )}
-                </nav>
-            </div>
+  return (
+    <>
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 lg:hidden">
+        {logo}
+        <button type="button" onClick={() => setTerbuka(true)} aria-label="Buka menu" className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100">
+          <Menu aria-hidden="true" />
+        </button>
+      </header>
+
+      <dialog
+        ref={dialogRef}
+        aria-label="Menu dasbor"
+        onClose={() => setTerbuka(false)}
+        onClick={(e) => e.target === e.currentTarget && setTerbuka(false)}
+        className="m-0 ml-auto h-dvh max-h-none w-72 max-w-[85vw] bg-white p-0 backdrop:bg-slate-900/50"
+      >
+        <div className="flex h-full flex-col p-4">
+          <button type="button" onClick={() => setTerbuka(false)} aria-label="Tutup menu" className="mb-4 flex h-11 w-11 items-center justify-center self-end rounded-lg text-slate-700 hover:bg-slate-100">
+            <X aria-hidden="true" />
+          </button>
+          {isi}
         </div>
-    );
-};
+      </dialog>
 
-export default Sidebar;
+      <aside className="sticky top-0 hidden h-screen w-64 flex-shrink-0 flex-col border-r border-slate-200 bg-white p-4 lg:flex">
+        <div className="mb-6 px-3">{logo}</div>
+        {isi}
+      </aside>
+    </>
+  );
+}

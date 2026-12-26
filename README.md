@@ -6,7 +6,7 @@ Website: https://secural-id.vercel.app/
 
 ## Features
 
-- Interactive home page with animations and audio narration
+- Home page with optional audio narration
 - Article list and details
 - Article management with statuses and admin comments
 - User management
@@ -17,7 +17,7 @@ Website: https://secural-id.vercel.app/
 - Next.js 15 and React 19
 - Supabase
 - Tailwind CSS 3
-- Framer Motion, Lottie, Swiper, and Recharts
+- Lottie and Lucide icons
 
 ## Project Structure
 
@@ -26,7 +26,8 @@ Website: https://secural-id.vercel.app/
 | `src/app` | Application pages |
 | `src/components` | Interface components |
 | `src/lib/supabase.js` | Supabase connection |
-| `supabase/migrations` | Database schema |
+| `supabase/migrations` | Database schema and access rules |
+| `src/app/api/jaga` | Daily database ping (Vercel Cron) that keeps the free Supabase project active |
 
 ## Getting Started
 

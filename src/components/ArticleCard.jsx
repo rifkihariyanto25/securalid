@@ -1,31 +1,18 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import { cuplikan, tanggal } from '@/lib/artikel';
+import GambarArtikel from './GambarArtikel';
 
-const ArticleCard = ({ id, title, excerpt, date, author, imageSrc }) => {
+export default function ArticleCard({ artikel, utama = false }) {
   return (
-    <div className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
-      <Link href={`/artikelpage/${id}`}>
-        <div className="relative h-48 w-full">
-          <Image 
-            src={imageSrc} 
-            alt={title} 
-            fill 
-            className="object-cover"
-          />
-        </div>
-      </Link>
-      <div className="p-4">
-        <Link href={`/artikelpage/${id}`}>
-          <h3 className="text-lg font-semibold text-gray-900 hover:text-blue-600 transition-colors mb-2">{title}</h3>
-        </Link>
-        <p className="text-sm text-gray-600 mb-3">{excerpt}</p>
-        <div className="flex justify-between items-center text-xs text-gray-500">
-          <span>Oleh: {author}</span>
-          <span>{date}</span>
-        </div>
+    <article className={`group relative overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors focus-within:border-blue-600 hover:border-blue-600 ${utama ? 'md:grid md:grid-cols-2' : ''}`}>
+      <GambarArtikel src={artikel.gambar_artikel} className={`aspect-video w-full ${utama ? 'md:h-full' : ''}`} />
+      <div className={utama ? 'p-5 md:self-center md:p-10' : 'p-5'}>
+        <time dateTime={artikel.created_at} className="text-sm text-slate-600">{tanggal(artikel.created_at)}</time>
+        <h2 className={`mt-2 break-words font-semibold leading-snug text-slate-900 group-hover:text-blue-700 ${utama ? 'text-2xl md:text-3xl' : 'text-lg'}`}>
+          <Link href={`/artikelpage/${artikel.idartikel}`} className="after:absolute after:inset-0">{artikel.titleartikel}</Link>
+        </h2>
+        <p className="mt-2 break-words leading-relaxed">{cuplikan(artikel.kontenartikel, utama ? 220 : 120)}</p>
       </div>
-    </div>
+    </article>
   );
-};
-
-export default ArticleCard;
+}
