@@ -1,7 +1,7 @@
 const alamat =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
-  'https://secural-id.vercel.app';
+  'https://securalid.vercel.app';
 
 export const URL_SITUS = alamat.replace(/\/$/, '');
 

@@ -2,7 +2,7 @@
 
 An educational website about digital security and personal data protection. It contains articles and a panel for managing articles and users.
 
-Website: https://secural-id.vercel.app/
+Website: https://securalid.vercel.app/
 
 ## Features
 
@@ -60,7 +60,7 @@ The application is available at `http://localhost:3000`.
 
 ## Google Search Console
 
-1. Set `NEXT_PUBLIC_SITE_URL` in Vercel to the public address, for example `https://secural-id.vercel.app`.
+1. Set `NEXT_PUBLIC_SITE_URL` in Vercel to the public address, for example `https://securalid.vercel.app`.
 2. In Search Console, add a **URL prefix** property with that address and choose the **HTML tag** method.
 3. Copy only the value inside `content="..."` into `GOOGLE_SITE_VERIFICATION` in Vercel, then redeploy and press **Verify**.
 4. Open **Sitemaps** and submit `sitemap.xml`.

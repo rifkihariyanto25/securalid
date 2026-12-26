@@ -45,7 +45,7 @@ export default async function BacaPage({ params }) {
             {
               '@type': 'Article', headline: a.titleartikel, description: deskripsi(a.kontenartikel), inLanguage: 'id-ID',
               mainEntityOfPage: URL_SITUS + alamat, datePublished: a.created_at, dateModified: a.update_at || a.created_at,
-              image: a.gambar_artikel || `${URL_SITUS}${alamat}/opengraph-image`, articleSection: a.kategori || undefined,
+              image: new URL(a.gambar_artikel || `${alamat}/opengraph-image`, URL_SITUS).href, articleSection: a.kategori || undefined,
               author: { '@id': `${URL_SITUS}/#organisasi` }, publisher: { '@id': `${URL_SITUS}/#organisasi` },
             },
             { '@type': 'BreadcrumbList', itemListElement: jejak.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: URL_SITUS + item })) },
