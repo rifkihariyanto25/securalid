@@ -1,8 +1,6 @@
 import Image from 'next/image';
 import Halaman from '@/components/Halaman';
-import { meta } from '@/lib/situs';
-
-export const metadata = meta('Tentang SecuralID', 'SecuralID dibuat oleh mahasiswa Universitas AKI dan Telkom University dalam program magang Kominfo untuk literasi keamanan digital.', '/tentang');
+import { JsonLd, meta, URL_SITUS } from '@/lib/situs';
 
 const TIM = [
   ['joshua', 'Joshua Barani', 'Koordinator Proyek', 'Universitas AKI'],
@@ -14,9 +12,27 @@ const TIM = [
   ['arif', 'Arif Pramudia Wardana', 'Backend', 'Telkom University'],
 ];
 
+export const metadata = meta('Tentang dan tim SecuralID', `Tim SecuralID: ${TIM.map(([, nama]) => nama).join(', ')}.`, '/tentang');
+
 export default function TentangPage() {
   return (
     <Halaman>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          url: `${URL_SITUS}/tentang`,
+          mainEntity: {
+            '@type': 'Organization',
+            name: 'SecuralID',
+            url: URL_SITUS,
+            member: TIM.map(([foto, nama, peran, asal]) => ({
+              '@type': 'Person', name: nama, jobTitle: peran, image: `${URL_SITUS}/anggota/${foto}.jpg`,
+              affiliation: { '@type': 'CollegeOrUniversity', name: asal },
+            })),
+          },
+        }}
+      />
       <section className="overflow-hidden bg-[#EAF1FF]">
         <div className="w grid items-end gap-3 pt-9 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:pt-16">
           <div className="self-center pb-3 lg:pb-16">
